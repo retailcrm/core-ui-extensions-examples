@@ -127,7 +127,7 @@ type Note = {
       name: string;
       avatar: string;
     };
-    date: Date;
+    date: string;
     text: string;
 }
 
@@ -193,7 +193,7 @@ const onSubmit = async () => {
             name: userFullName.value,
             avatar: userPhoto.value ?? '',
         },
-        date: new Date(),
+        date: new Date().toISOString(),
         text: text.value,
     }
 

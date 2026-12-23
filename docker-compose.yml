@@ -3,7 +3,7 @@ volumes:
 
 services:
     node:
-        image: node:20
+        image: node:24
         user: node
         volumes:
             - ./:/project
@@ -17,7 +17,7 @@ services:
         working_dir: /project
 
     server:
-        image: node:20-alpine
+        image: node:24-alpine
         user: node
         volumes:
             - ./:/project
