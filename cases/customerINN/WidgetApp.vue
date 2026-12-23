@@ -112,7 +112,7 @@ const setData = () => {
 }
 
 const search = debounce(async (inn: string | null) => {
-    const { body, status } = await host.httpCall<CompanyData>('/customer/by-inn', {
+    const { body, status } = await host.httpCall('/customer/by-inn', {
         inn,
     })
 

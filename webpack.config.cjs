@@ -10,6 +10,7 @@ const ManifestPlugin = require('webpack-manifest-plugin').WebpackManifestPlugin
 const RemoveEmptyScriptsPlugin = require('webpack-remove-empty-scripts')
 const TerserPlugin = require('terser-webpack-plugin')
 const { VueLoaderPlugin } = require('vue-loader')
+const VueI18nPlugin = require('@intlify/unplugin-vue-i18n/webpack')
 
 require('dotenv').config({ path: '.env' })
 
@@ -109,6 +110,7 @@ const plugins = () => [
     }),
     new RemoveEmptyScriptsPlugin(),
     new VueLoaderPlugin(),
+    VueI18nPlugin({ defaultSFCLang: 'json' }),
     new webpack.ProgressPlugin(),
 ]
 
@@ -126,7 +128,7 @@ const rules = [{
     },
 }, {
     test: /\.svg$/,
-    use: ['vue-loader', 'vue-svg-loader'],
+    use: ['vue-loader', path.resolve(__dirname, 'scripts/vue-svg-loader.cjs')],
 }, {
     test: /\.m?js/,
     resolve: { fullySpecified: false },
@@ -180,10 +182,6 @@ const rules = [{
     }, {
         loader: '@omnicajs/vue-remote/webpack-loader',
     }],
-}, {
-    resourceQuery: /blockType=i18n/,
-    type: 'javascript/auto',
-    loader: '@intlify/vue-i18n-loader',
 }]
 
 const optimization = {
